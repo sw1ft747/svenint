@@ -775,6 +775,22 @@ bool CMenuModule::WndProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 	#endif
 		Globals::cl_funcs->IN_ClearStates();
 	}
+#ifdef IMGUI_USE_SDL
+	else if ( event->type == SDL_KEYDOWN && event->key.keysym.sym == SDLK_ESCAPE && m_bOpened && !ImGui::GetIO().WantTextInput )
+#else
+	else if ( uMsg == WM_KEYDOWN && wParam == VK_ESCAPE && m_bOpened && !ImGui::GetIO().WantTextInput )
+#endif
+	{
+		m_bOpened = false;
+		OnClose();
+
+	#ifdef IMGUI_USE_SDL
+		SDL_WarpMouseInWindow( m_pSdlWindow, Globals::gameutils->GetScreenWidth() / 2, Globals::gameutils->GetScreenHeight() / 2 );
+	#elif defined(WIN32)
+		SetCursorPos( Globals::gameutils->GetScreenWidth() / 2, Globals::gameutils->GetScreenHeight() / 2 );
+	#endif
+		Globals::cl_funcs->IN_ClearStates();
+	}
 
 	if ( m_bOpened )
 	{
