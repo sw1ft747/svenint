@@ -7,6 +7,9 @@
 #include "misc_models_downloader.h"
 #include "modules/server.h"
 
+#include <cctype>
+#include <string>
+
 using namespace Globals;
 
 //-----------------------------------------------------------------------------

@@ -6,6 +6,8 @@
 #include "r_drawing.h"
 #include "r_draw_context.h"
 
+#include <cctype>
+#include <string>
 #include <istream>
 #include <streambuf>
 #include <algorithm>
